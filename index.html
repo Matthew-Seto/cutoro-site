@@ -5,491 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cutoro · Cut the silence</title>
 <meta name="description" content="Cutoro cuts the silence out of your talking videos, adds subtitles, and gets you posting faster. For iPhone.">
-<meta name="theme-color" content="#F4E7CF">
+<meta name="theme-color" content="#f6f5f3">
 <meta property="og:title" content="Cutoro · Cut the silence">
 <meta property="og:description" content="Drop in a clip. Cutoro cuts the silence, adds subtitles, and gets you posting faster.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-  /* ── Hero ── */
-  .hero { padding: 40px 0 0; }
-  .hero-poster {
-    position: relative; overflow: hidden;
-    border: var(--ink-heavy) solid var(--ink); border-radius: var(--corner);
-    box-shadow: var(--hero-shadow) var(--hero-shadow) 0 var(--ink);
-    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; gap: 24px;
-    padding: 56px 56px 0; color: var(--cream);
-  }
-  .hero-copy { padding-bottom: 64px; position: relative; z-index: 2; }
-  .hero h1 {
-    margin: 22px 0 0; font-size: clamp(46px, 7.4vw, 92px);
-    text-shadow: 4px 4px 0 var(--ink);
-    -webkit-text-stroke: 1.2px var(--ink); paint-order: stroke fill;
-  }
-  .hero h1 .line { display: block; }
-  .hero h1 .accent { color: var(--mustard); }
-  .hero-lead { max-width: 470px; margin: 22px 0 32px; font-size: 20px; font-weight: 600; line-height: 1.45; }
-  .hero-lead b { color: var(--mustard); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; }
-  .hero-note { margin: 22px 0 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; opacity: .9; }
-
-  /* Phone */
-  .hero-stage { position: relative; align-self: end; display: flex; justify-content: center; }
-  .phone {
-    position: relative; z-index: 1; width: 300px; margin-bottom: -40px;
-    background: var(--ink); border: var(--ink-heavy) solid var(--ink); border-radius: 34px;
-    padding: 10px; box-shadow: var(--hero-shadow) var(--hero-shadow) 0 rgba(43, 29, 20, .55);
-  }
-  .screen {
-    background: var(--paper); border-radius: 26px; overflow: hidden; color: var(--ink);
-    background-image: radial-gradient(rgba(43, 29, 20, 0.07) 0.7px, transparent 0.9px); background-size: 6px 6px;
-    padding: 14px 14px 56px;
-  }
-  .screen-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  .screen-bar .ico {
-    width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: var(--corner-sm);
-    background: var(--surface); box-shadow: 2px 2px 0 var(--ink); display: grid; place-items: center;
-    font-weight: 700; font-size: 14px; line-height: 1;
-  }
-  .screen-bar .title { font-family: var(--display); font-size: 15px; letter-spacing: 0.02em; }
-  .video {
-    position: relative; aspect-ratio: 4 / 4.6; border: var(--ink-w) solid var(--ink); border-radius: var(--corner);
-    box-shadow: 4px 4px 0 var(--ink); overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 40%, #2B1D14 0 17%, transparent 17.5%),
-      radial-gradient(ellipse 46% 34% at 50% 98%, #2B1D14 0 98%, transparent 100%),
-      radial-gradient(circle, rgba(200, 58, 42, .35) 1.4px, transparent 1.8px) 0 0 / 7px 7px,
-      linear-gradient(170deg, var(--mustard), var(--red-ray));
-  }
-  .video .print-tag { position: absolute; top: 10px; left: 10px; }
-  .caption {
-    position: absolute; left: 0; right: 0; bottom: 18%; text-align: center;
-    font-family: var(--display); font-size: 21px; color: #fff; line-height: 1;
-    -webkit-text-stroke: 4px #000; paint-order: stroke fill;
-  }
-  .caption mark { background: none; color: var(--mustard); }
-  .mini-wave { margin-top: 14px; padding: 8px 8px; height: 50px; }
-  .lengths { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; font-family: var(--mono); font-size: 12px; }
-  .lengths s { color: var(--muted); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-  .lengths b { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--red); }
-  .snip-hero { position: absolute; z-index: 3; width: 180px; left: -110px; bottom: -4px; }
-
-  /* Waveform (bars) */
-  .wave { display: flex; align-items: center; gap: 3px; background: var(--surface); }
-  .wave i {
-    flex: 1 1 0; min-width: 2px; height: var(--h); max-width: 9px;
-    background: var(--red); border-radius: 99px; outline: 1.5px solid var(--ink); outline-offset: -1.5px;
-  }
-  .wave .gap { display: flex; align-items: center; gap: 3px; height: 100%; flex: 0 0 auto; }
-  .wave .gap i { background: var(--cut); outline: none; opacity: .55; width: 4px; }
-
-  /* ── Sections ── */
-  section.block { padding-top: 112px; }
-  .block-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px; }
-
-  /* How it works */
-  .demo { padding: 28px; }
-  .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-  .seg {
-    display: inline-flex; gap: 4px; padding: 4px; background: var(--surface);
-    border: 2px solid var(--ink); border-radius: var(--corner);
-  }
-  .seg button {
-    font: inherit; font-weight: 600; font-size: 14px; border: 0; cursor: pointer; background: transparent; color: var(--soft);
-    min-height: 40px; padding: 0 18px; border-radius: 5px;
-  }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--cream); font-weight: 700; }
-  .demo-len { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-  .demo-len b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--red); letter-spacing: 0; margin-left: 8px; }
-  .big-wave {
-    height: 150px; padding: 18px 16px; border: var(--ink-w) solid var(--ink); border-radius: var(--corner);
-    background: var(--paper); gap: 4px;
-  }
-  .big-wave i { max-width: 12px; }
-  .big-wave .gap {
-    position: relative; gap: 4px; padding: 0 6px; margin: 0 2px;
-    background: repeating-linear-gradient(-45deg, rgba(180, 80, 31, .16) 0 6px, transparent 6px 12px);
-    border: 2px dashed var(--cut); border-radius: 5px;
-    overflow: hidden; max-width: 140px;
-    transition: max-width .55s cubic-bezier(.6, 0, .2, 1), padding .55s, margin .55s, border-width .2s .35s, opacity .3s;
-  }
-  .big-wave .gap::before {
-    content: "cut"; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
-    font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-    background: var(--cut); color: var(--cream); padding: 0 5px; border-radius: 0 0 3px 3px;
-  }
-  .big-wave .gap i { width: 5px; }
-  .big-wave.after .gap { max-width: 0; padding: 0; margin: 0 -2px; border-width: 0; opacity: 0; }
-  @media (prefers-reduced-motion: reduce) { .big-wave .gap { transition: none; } }
-
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
-  .step { padding: 24px; }
-  .step .n {
-    display: inline-grid; place-items: center; width: 40px; height: 40px;
-    font-family: var(--display); font-size: 18px; color: var(--cream); background: var(--red);
-    border: 2px solid var(--ink); border-radius: var(--corner-sm); box-shadow: 2px 2px 0 var(--ink);
-  }
-  .step h3 { margin: 16px 0 6px; font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
-  .step p { margin: 0; color: var(--soft); }
-
-  /* Features */
-  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .feature { padding: 30px 30px 32px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
-  .feature .icon {
-    width: 56px; height: 56px; display: grid; place-items: center;
-    background: var(--mustard); border: var(--ink-w) solid var(--ink); border-radius: var(--corner-sm);
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .feature .icon svg { width: 28px; height: 28px; }
-  .feature h3 { margin: 4px 0 8px; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.05; text-transform: uppercase; }
-  .feature p { margin: 0; color: var(--soft); }
-  .feature .print-tag { position: absolute; top: -13px; right: 20px; }
-  .feature.teal { background: var(--teal); color: var(--cream); }
-  .feature.teal p { color: #E3EEEC; }
-  .feature.teal .icon { background: var(--cream); }
-
-  /* Pro */
-  .pro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-  .pro-poster {
-    position: relative; min-height: 360px; padding: 32px;
-    border: var(--ink-heavy) solid var(--ink); border-radius: var(--corner);
-    box-shadow: var(--hero-shadow) var(--hero-shadow) 0 var(--ink);
-    display: flex; flex-direction: column; justify-content: flex-end;
-  }
-  .pro-poster .display { font-size: clamp(62px, 8vw, 104px); -webkit-text-stroke: 1.4px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--ink); }
-  .pro-poster .display span { display: block; }
-  .pro-poster .display .c { color: var(--cream); }
-  .pro-poster .display .r { color: var(--red); }
-  .pro-poster .print-tag { position: absolute; top: -14px; right: 22px; }
-  .pro-poster .snip-pro { position: absolute; right: -10px; bottom: -34px; width: 200px; }
-  .checks { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 12px; }
-  .checks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
-  .checks li::before {
-    content: ""; flex: none; width: 22px; height: 22px; background: var(--mustard);
-    border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%232B1D14' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-size: 16px; background-position: center; background-repeat: no-repeat;
-  }
-  .tickets { display: grid; gap: 14px; margin-bottom: 22px; }
-  .ticket-row {
-    position: relative; display: flex; align-items: stretch; min-height: 72px; text-decoration: none; color: var(--ink);
-    background: var(--surface2); border: var(--ink-w) solid var(--ink); border-radius: var(--corner); overflow: visible;
-  }
-  .ticket-row.best { background: var(--surface); border-width: var(--ink-heavy); box-shadow: 5px 5px 0 var(--teal); }
-  .ticket-row .stub { width: 56px; flex: none; border-right: 2.5px dashed var(--ink); display: grid; place-items: center; font-family: var(--display); font-size: 18px; }
-  .ticket-row.best .stub { background: var(--mustard); border-radius: 5px 0 0 5px; }
-  .ticket-row .what { padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; }
-  .ticket-row .what b { font-family: var(--display); font-weight: 400; font-size: 19px; text-transform: uppercase; line-height: 1.1; }
-  .ticket-row .what small { color: var(--soft); font-size: 13.5px; }
-  .ticket-row .price { margin-left: auto; padding: 0 16px; display: flex; flex-direction: column; justify-content: center; text-align: right; line-height: 1.2; }
-  .ticket-row .price b { font-size: 19px; }
-  .ticket-row .price small { font-size: 12.5px; color: var(--muted); }
-  .ticket-row .print-tag { position: absolute; top: -12px; right: 14px; }
-  .fine { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
-
-  /* Closing CTA */
-  .cta {
-    position: relative; overflow: hidden; text-align: center; padding: 64px 24px 72px;
-    border: var(--ink-heavy) solid var(--ink); border-radius: var(--corner);
-    box-shadow: var(--hero-shadow) var(--hero-shadow) 0 var(--ink);
-  }
-  .cta .display { font-size: clamp(36px, 6vw, 68px); color: var(--ink); }
-  .cta .display span { color: var(--red); text-shadow: 3px 3px 0 var(--ink); }
-  .cta p { max-width: 520px; margin: 16px auto 28px; font-size: 18px; font-weight: 600; }
-  .cta-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-
-  @media (max-width: 960px) {
-    .hero-poster { grid-template-columns: minmax(0, 1fr); padding: 40px 32px 0; }
-    .hero-copy { padding-bottom: 8px; }
-    .hero-stage { padding-top: 12px; }
-    .pro { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-    .steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .features { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  }
-  @media (max-width: 600px) {
-    .hero { padding-top: 20px; }
-    .hero-poster { padding: 28px 20px 0; }
-    .hero-lead { font-size: 17px; }
-    .hero-actions .btn { width: 100%; }
-    .phone { width: 260px; }
-    .snip-hero { display: none; }
-    .caption { font-size: 18px; }
-    section.block { padding-top: 80px; }
-    .demo { padding: 18px; }
-    .big-wave { height: 110px; padding: 14px 8px; gap: 2px; }
-    .big-wave .gap { gap: 2px; padding: 0 3px; }
-    .big-wave .gap i { width: 3px; }
-    .feature { padding: 24px 20px; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-    .pro-poster { min-height: 300px; padding: 24px; }
-    .pro-poster .snip-pro { width: 150px; }
-    .cta { padding: 48px 18px 56px; }
-    .cta-actions .btn { width: 100%; }
-  }
-</style>
 </head>
 <body>
+<div class="s">
+<header><div class="wrap nav"><a class="logo" href="./" aria-label="Cutoro home"><svg class="" viewBox="0 0 420 333" aria-hidden="true"><g class="ml" fill="currentColor"><rect y="114" width="30" height="105" rx="15"/><rect x="49" y="70" width="30" height="193" rx="15"/><rect x="98" y="23" width="30" height="287" rx="15"/></g><g class="mr" fill="currentColor"><rect x="293" width="30" height="333" rx="15"/><rect x="341" y="56" width="30" height="221" rx="15"/><rect x="390" y="103" width="30" height="127" rx="15"/></g><g class="md" fill="#c83a2a"><circle cx="161" cy="166" r="15"/><circle cx="210" cy="166" r="15"/><circle cx="259" cy="166" r="15"/></g></svg>Cutoro</a>
+<nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="https://discord.gg/zMnhFQFU6N" target="_blank" rel="noopener">Discord</a><a href="account.html">Sign in</a><a class="btn ink sm" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener">Get the app</a></nav>
+<div class="nav-r"><a class="btn ink sm" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener">Get the app</a><button class="burger" aria-label="Menu" aria-expanded="false" type="button" data-do="toggleMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.2"><path d="M3 8h18M3 16h18"/></svg></button></div></div>
+<nav class="sheet" aria-label="Menu"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="https://discord.gg/zMnhFQFU6N" target="_blank" rel="noopener">Discord</a><a href="account.html">Sign in</a></nav></header><main>
+<section class="hero"><div class="wrap"><h1 data-in="0">Cut<span class="gap" aria-hidden="true"><span><b></b><b></b><b></b></span></span> the <br>silence.</h1>
+<p class="lead" data-in="150">Cutoro takes the pauses out of your talking videos, adds the subtitles and gets them ready to post.</p>
+<div class="cta" data-in="260"><a class="btn ink" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener"><svg width="19" height="22" viewBox="3 1 18 22" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.900 4.900c.7-.9 1.2-2 1-3.2-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.200.1 2.300-.6 3.100-1.500Z"/></svg>Download on the App Store</a><a class="btn fill" href="#how">Watch it cut</a></div></div>
+<div class="flow still"><div class="lane l" aria-hidden="true"><div class="run"><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i class="q"></i><i class="q"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i class="q"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i class="q"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i class="q"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i class="q"></i><i class="q"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i class="q"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i class="q"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i class="q"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i></div></div><div class="lane r" aria-hidden="true"><div class="run"><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i></div></div>
+<p class="tag a"><b>29.6s</b><span>as you filmed it</span></p><p class="tag b"><b>20.4s</b><span>ready to post</span></p><div class="phone" role="img" aria-label="The Cutoro app showing a finished video, 20 seconds long, with 9 seconds of silence cut">
+<span class="ph pr" style="left:calc(var(--u)*20)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M15 4l-8 8 8 8"/></svg></span>
+<span class="ph" style="left:0;right:0;top:calc(var(--u)*61);font-weight:600;font-size:calc(var(--u)*17)">First take</span>
+<span class="ph pr" style="right:calc(var(--u)*20)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="2.400"/><circle cx="12" cy="12" r="2.400"/><circle cx="20" cy="12" r="2.400"/></svg></span>
+<span class="ph" style="left:calc(var(--u)*60);top:calc(var(--u)*110);width:calc(var(--u)*282);height:calc(var(--u)*501);border-radius:calc(var(--u)*30);overflow:hidden"><img src="assets/img/cut-1.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></span>
+<span class="ph" style="left:0;right:0;top:calc(var(--u)*622);font-weight:600;font-size:calc(var(--u)*50);letter-spacing:-.03em;line-height:1">0:20</span>
+<span class="ph" style="left:0;right:0;top:calc(var(--u)*676);font-size:calc(var(--u)*15);color:#6f6862"><b style="color:#c83a2a;font-weight:600">0:09</b> of silence cut</span>
+<span class="ph pw" style="left:calc(var(--u)*24);right:calc(var(--u)*24);top:calc(var(--u)*710);height:calc(var(--u)*48)"><i class="p" style="height:79%"></i><i class="p" style="height:64%"></i><i class="p" style="height:38%"></i><i class="p" style="height:56%"></i><i class="p" style="height:69%"></i><i class="p" style="height:77%"></i><i class="p" style="height:55%"></i><i class="p" style="height:65%"></i><i class="p" style="height:58%"></i><i class="p" style="height:68%"></i><i class="p" style="height:16%"></i><i class="p" style="height:45%"></i><i class="p" style="height:44%"></i><i class="p" style="height:45%"></i><i class="p" style="height:56%"></i><i class="p" style="height:37%"></i><i class="p" style="height:73%"></i><i class="p" style="height:91%"></i><i class="p" style="height:84%"></i><i class="p" style="height:84%"></i><i class="p" style="height:37%"></i><i class="p" style="height:57%"></i><i class="p" style="height:66%"></i><i class="p" style="height:68%"></i><i class="p" style="height:59%"></i><i class="p" style="height:43%"></i><i class="p" style="height:56%"></i><i class="p" style="height:35%"></i><i class="p" style="height:12%"></i><i class="p" style="height:72%"></i><i class="p" style="height:70%"></i><i class="p" style="height:50%"></i><i class="p" style="height:55%"></i><i class="p" style="height:59%"></i><i style="height:57%"></i><i style="height:60%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:60%"></i><i style="height:28%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:49%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:59%"></i><i style="height:35%"></i><i style="height:30%"></i><i style="height:78%"></i><i style="height:67%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:71%"></i><i style="height:62%"></i><i style="height:26%"></i><i style="height:77%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:38%"></i><i style="height:39%"></i><i style="height:18%"></i><i style="height:52%"></i><i style="height:69%"></i><i style="height:73%"></i><i style="height:77%"></i><i style="height:97%"></i><i style="height:63%"></i><i style="height:56%"></i><i style="height:71%"></i><i style="height:66%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:23%"></i><i style="height:36%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:11%"></i><i style="height:28%"></i><i style="height:35%"></i></span>
+<span class="ph pb" style="left:calc(var(--u)*20);width:calc(var(--u)*128);bottom:calc(var(--u)*34);background:#ebe8e4">Fine-tune</span>
+<span class="ph pb" style="left:calc(var(--u)*158);right:calc(var(--u)*20);bottom:calc(var(--u)*34);background:#1f1915;color:#fff">Export</span></div></div></section>
+<section class="film" aria-label="How Cutoro works"><div class="stage">
+<div class="amb" aria-hidden="true"><img src="assets/img/glow.jpg" alt=""></div>
+<div class="lane l" aria-hidden="true"><div class="run"><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i class="q"></i><i class="q"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i class="q"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i class="q"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i class="q"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i class="q"></i><i class="q"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i class="q"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i class="q"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i class="q"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i><i class="q"></i><i class="q"></i><i class="q"></i><i class="q"></i></div></div><div class="lane r" aria-hidden="true"><div class="run"><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i><i style="height:35%"></i><i style="height:28%"></i><i style="height:11%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:66%"></i><i style="height:68%"></i><i style="height:36%"></i><i style="height:23%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:66%"></i><i style="height:71%"></i><i style="height:56%"></i><i style="height:63%"></i><i style="height:97%"></i><i style="height:77%"></i><i style="height:73%"></i><i style="height:69%"></i><i style="height:52%"></i><i style="height:18%"></i><i style="height:39%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:77%"></i><i style="height:26%"></i><i style="height:62%"></i><i style="height:71%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:30%"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:52%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:49%"></i><i style="height:78%"></i><i style="height:55%"></i><i style="height:28%"></i><i style="height:60%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:60%"></i><i style="height:57%"></i><i style="height:59%"></i><i style="height:55%"></i><i style="height:50%"></i><i style="height:70%"></i><i style="height:72%"></i><i style="height:12%"></i><i style="height:35%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:59%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:57%"></i><i style="height:37%"></i><i style="height:84%"></i><i style="height:84%"></i><i style="height:91%"></i><i style="height:73%"></i><i style="height:37%"></i><i style="height:56%"></i><i style="height:45%"></i><i style="height:44%"></i><i style="height:45%"></i><i style="height:16%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:65%"></i><i style="height:55%"></i><i style="height:77%"></i><i style="height:69%"></i><i style="height:56%"></i><i style="height:38%"></i><i style="height:64%"></i><i style="height:79%"></i></div></div>
+<p class="tag a"><b>29.6s</b><span>as you filmed it</span></p><p class="tag b"><b>20.4s</b><span>ready to post</span></p>
+<div class="rig"><div class="phone" role="img" aria-label="The Cutoro app showing a finished video, 20 seconds long, with 9 seconds of silence cut"><span class="shell ui"></span>
+<span class="ph pr ui" style="left:calc(var(--u)*20)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="3"><path d="M15 4l-8 8 8 8"/></svg></span>
+<span class="ph ui" style="left:0;right:0;top:calc(var(--u)*61);font-weight:600;font-size:calc(var(--u)*17)">First take</span>
+<span class="ph pr ui" style="right:calc(var(--u)*20)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="2.400"/><circle cx="12" cy="12" r="2.400"/><circle cx="20" cy="12" r="2.400"/></svg></span>
+<span class="ph win" style="left:calc(var(--u)*60);top:calc(var(--u)*110);width:calc(var(--u)*282);height:calc(var(--u)*501);border-radius:calc(var(--u)*30);overflow:hidden"><img src="assets/img/cut-1.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><img class="frames" data-src="assets/img/take-cut.jpg" alt=""><canvas class="reel play" width="400" height="710" aria-hidden="true"></canvas><img class="frames" data-src="assets/img/take-raw.jpg" alt=""><canvas class="reel raw" width="400" height="710" aria-hidden="true"></canvas><span class="scrim"></span><span class="tp" aria-hidden="true"><b>Three</b> <b>things</b> <b>I</b> <b>wish</b> <b>I</b> <b>knew</b> <b>before</b> <b>I</b> <b>started</b> <b>posting.</b> <b>Number</b> <b>one:</b> <b>nobody</b> <b>is</b> <b>waiting</b> <b>for</b> <b>it</b> <b>to</b> <b>be</b> <b>perfect.</b></span></span>
+<span class="ph ui" style="left:0;right:0;top:calc(var(--u)*622);font-weight:600;font-size:calc(var(--u)*50);letter-spacing:-.03em;line-height:1">0:20</span>
+<span class="ph ui" style="left:0;right:0;top:calc(var(--u)*676);font-size:calc(var(--u)*15);color:#6f6862"><b style="color:#c83a2a;font-weight:600">0:09</b> of silence cut</span>
+<span class="ph pw ui" style="left:calc(var(--u)*24);right:calc(var(--u)*24);top:calc(var(--u)*710);height:calc(var(--u)*48)"><i class="p" style="height:79%"></i><i class="p" style="height:64%"></i><i class="p" style="height:38%"></i><i class="p" style="height:56%"></i><i class="p" style="height:69%"></i><i class="p" style="height:77%"></i><i class="p" style="height:55%"></i><i class="p" style="height:65%"></i><i class="p" style="height:58%"></i><i class="p" style="height:68%"></i><i class="p" style="height:16%"></i><i class="p" style="height:45%"></i><i class="p" style="height:44%"></i><i class="p" style="height:45%"></i><i class="p" style="height:56%"></i><i class="p" style="height:37%"></i><i class="p" style="height:73%"></i><i class="p" style="height:91%"></i><i class="p" style="height:84%"></i><i class="p" style="height:84%"></i><i class="p" style="height:37%"></i><i class="p" style="height:57%"></i><i class="p" style="height:66%"></i><i class="p" style="height:68%"></i><i class="p" style="height:59%"></i><i class="p" style="height:43%"></i><i class="p" style="height:56%"></i><i class="p" style="height:35%"></i><i class="p" style="height:12%"></i><i class="p" style="height:72%"></i><i class="p" style="height:70%"></i><i class="p" style="height:50%"></i><i class="p" style="height:55%"></i><i class="p" style="height:59%"></i><i style="height:57%"></i><i style="height:60%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:60%"></i><i style="height:28%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:49%"></i><i style="height:68%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:59%"></i><i style="height:35%"></i><i style="height:30%"></i><i style="height:78%"></i><i style="height:67%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:71%"></i><i style="height:62%"></i><i style="height:26%"></i><i style="height:77%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:38%"></i><i style="height:39%"></i><i style="height:18%"></i><i style="height:52%"></i><i style="height:69%"></i><i style="height:73%"></i><i style="height:77%"></i><i style="height:97%"></i><i style="height:63%"></i><i style="height:56%"></i><i style="height:71%"></i><i style="height:66%"></i><i style="height:46%"></i><i style="height:43%"></i><i style="height:23%"></i><i style="height:36%"></i><i style="height:68%"></i><i style="height:66%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:11%"></i><i style="height:28%"></i><i style="height:35%"></i></span>
+<span class="ph pb ui" style="left:calc(var(--u)*20);width:calc(var(--u)*128);bottom:calc(var(--u)*34);background:#ebe8e4">Fine-tune</span>
+<span class="ph pb ui" style="left:calc(var(--u)*158);right:calc(var(--u)*20);bottom:calc(var(--u)*34);background:#1f1915;color:#fff">Export</span></div></div>
+<h2 class="big-t">Same take.<br>No dead air.</h2>
+<p class="count">29.6</p><p class="note"><span>seconds, and </span><em>9.2 of them are silence.</em></p>
+<div class="line" aria-hidden="true"><div class="ln"><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:79%"></b></i><i><b style="height:64%"></b></i><i><b style="height:38%"></b></i><i><b style="height:56%"></b></i><i><b style="height:69%"></b></i><i><b style="height:77%"></b></i><i><b style="height:55%"></b></i><i><b style="height:65%"></b></i><i><b style="height:58%"></b></i><i><b style="height:68%"></b></i><i><b style="height:16%"></b></i><i><b style="height:45%"></b></i><i><b style="height:44%"></b></i><i><b style="height:45%"></b></i><i><b style="height:56%"></b></i><i><b style="height:37%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:73%"></b></i><i><b style="height:91%"></b></i><i><b style="height:84%"></b></i><i><b style="height:84%"></b></i><i><b style="height:37%"></b></i><i><b style="height:57%"></b></i><i><b style="height:66%"></b></i><i><b style="height:68%"></b></i><i><b style="height:59%"></b></i><i><b style="height:43%"></b></i><i><b style="height:56%"></b></i><i><b style="height:35%"></b></i><i><b style="height:12%"></b></i><i><b style="height:72%"></b></i><i><b style="height:70%"></b></i><i><b style="height:50%"></b></i><i><b style="height:55%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:59%"></b></i><i><b style="height:57%"></b></i><i><b style="height:60%"></b></i><i><b style="height:54%"></b></i><i><b style="height:39%"></b></i><i><b style="height:60%"></b></i><i><b style="height:28%"></b></i><i class="q"><b></b></i><i><b style="height:55%"></b></i><i><b style="height:78%"></b></i><i><b style="height:49%"></b></i><i><b style="height:68%"></b></i><i><b style="height:68%"></b></i><i><b style="height:52%"></b></i><i><b style="height:59%"></b></i><i><b style="height:35%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:30%"></b></i><i><b style="height:78%"></b></i><i><b style="height:67%"></b></i><i class="q"><b></b></i><i><b style="height:35%"></b></i><i><b style="height:80%"></b></i><i><b style="height:55%"></b></i><i><b style="height:71%"></b></i><i><b style="height:62%"></b></i><i><b style="height:26%"></b></i><i><b style="height:77%"></b></i><i><b style="height:58%"></b></i><i><b style="height:44%"></b></i><i><b style="height:36%"></b></i><i><b style="height:38%"></b></i><i><b style="height:39%"></b></i><i class="q"><b></b></i><i><b style="height:18%"></b></i><i><b style="height:52%"></b></i><i><b style="height:69%"></b></i><i><b style="height:73%"></b></i><i><b style="height:77%"></b></i><i><b style="height:97%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:63%"></b></i><i><b style="height:56%"></b></i><i><b style="height:71%"></b></i><i><b style="height:66%"></b></i><i><b style="height:46%"></b></i><i><b style="height:43%"></b></i><i><b style="height:23%"></b></i><i><b style="height:36%"></b></i><i><b style="height:68%"></b></i><i><b style="height:66%"></b></i><i><b style="height:43%"></b></i><i><b style="height:46%"></b></i><i><b style="height:11%"></b></i><i><b style="height:28%"></b></i><i><b style="height:35%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i></div></div>
+<div class="say"><h2 class="h2">Read it without looking like you’re reading.</h2><p class="lead">Paste a script, or scan one with your camera. The teleprompter scrolls while you film, and your subtitles match it word for word.</p><p class="script" aria-hidden="true"><b>Three</b> <b>things</b> <b>I</b> <b>wish</b> <b>I</b> <b>knew</b> <b>before</b> <b>I</b> <b>started</b> <b>posting.</b> <b>Number</b> <b>one:</b> <b>nobody</b> <b>is</b> <b>waiting</b> <b>for</b> <b>it</b> <b>to</b> <b>be</b> <b>perfect.</b></p></div>
+<div class="subs"><h2 class="h2">Subtitles, already on.</h2><p class="lead">Timed to every cut. Tap any line to fix a word.</p></div>
+<div class="night"><div class="wrap top"><h2 class="h2">Every cut is still yours to change.</h2><p class="lead">Most videos go straight to export. When one needs a closer look, open the timeline to split, trim, reorder or add a clip.</p></div>
+<div class="tl" aria-hidden="true"><div class="row r1" style="margin-left:-1112px"><span>And then you can</span><span>It’ll do everything for you.</span><span>this is the founder</span><span>and dev of Cutoro.</span><span class="on">And my main goal</span><span>to lower the floor</span><span>for people that want</span><span>to create content.</span><span>and make editing and</span><span>with video a lot</span><span>easier for people.</span></div>
+<div class="row r2" style="margin-left:-1352px"><span style="width:280px;background-image:url(assets/img/strip.jpg);background-position:-384px 0"></span><span style="width:240px;background-image:url(assets/img/strip.jpg);background-position:-480px 0"></span><span style="width:210px;background-image:url(assets/img/strip.jpg);background-position:0px 0"></span><span style="width:320px;background-image:url(assets/img/strip.jpg);background-position:-96px 0"></span><span style="width:176px;background-image:url(assets/img/strip.jpg);background-position:-192px 0"></span><span class="on" style="width:384px;background-image:url(assets/img/strip.jpg);background-position:-288px 0"></span><span style="width:250px;background-image:url(assets/img/strip.jpg);background-position:-384px 0"></span><span style="width:300px;background-image:url(assets/img/strip.jpg);background-position:-480px 0"></span><span style="width:420px;background-image:url(assets/img/strip.jpg);background-position:0px 0"></span><span style="width:300px;background-image:url(assets/img/strip.jpg);background-position:-96px 0"></span></div>
+<div class="row r3" style="margin-left:-1352px"><span><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i></span></div><div class="head"></div></div></div></div></section>
 
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./" aria-label="Cutoro home">
-      <img class="brand-mark" src="assets/mark.svg" alt="">
-      <span class="brand-word">CUTORO</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a class="hide-sm" href="#how">How it works</a>
-      <a class="hide-sm" href="#features">Features</a>
-      <a class="hide-sm" href="#pro">Pricing</a>
-      <a href="https://discord.gg/zMnhFQFU6N" target="_blank" rel="noopener">Discord</a>
-      <a class="btn btn-primary btn-sm" href="account.html">Get Pro</a>
-    </nav>
-  </div>
-</header>
 
-<main>
-  <!-- Hero -->
-  <section class="hero container" aria-labelledby="hero-title">
-    <div class="hero-poster rays">
-      <div class="hero-copy">
-        <span class="print-tag tilt-l">Take one · For iPhone</span>
-        <h1 class="display" id="hero-title"><span class="line">Cut the silence.</span><span class="line accent">Keep the energy.</span></h1>
-        <p class="hero-lead">Drop in a talking video. Cutoro <b>cuts the dead air</b>, writes your subtitles and gets you posting faster.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-            <span class="stack"><small>Download on the</small>App Store</span>
-          </a>
-          <a class="btn btn-secondary" href="#how">See how it works</a>
-        </div>
-        <p class="hero-note">★ Your videos stay on your iPhone</p>
-      </div>
+<section class="sec wrap still" id="how"><div class="mid" data-m="0"><h2 class="h2">Same take. No dead air.</h2><p class="lead">This is a real recording by Cutoro’s founder. The red parts are the pauses Cutoro found in it.</p></div>
+<div class="demo"><div class="take"><img src="assets/img/raw-1.jpg" alt="A frame from the raw recording"><img src="assets/img/cut-3.jpg" alt="The same recording after Cutoro, with subtitles"><button class="playb" aria-label="Play the cut again" type="button" data-do="replay"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1f1915" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg></button></div>
+<div><div class="read"><strong class="num">29.6</strong><p>seconds, and <em>9.2 of them are silence.</em></p></div>
+<div class="dw" role="img" aria-label="Waveform of the take, with its silences marked in red"><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:79%"></b></i><i><b style="height:64%"></b></i><i><b style="height:38%"></b></i><i><b style="height:56%"></b></i><i><b style="height:69%"></b></i><i><b style="height:77%"></b></i><i><b style="height:55%"></b></i><i><b style="height:65%"></b></i><i><b style="height:58%"></b></i><i><b style="height:68%"></b></i><i><b style="height:16%"></b></i><i><b style="height:45%"></b></i><i><b style="height:44%"></b></i><i><b style="height:45%"></b></i><i><b style="height:56%"></b></i><i><b style="height:37%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:73%"></b></i><i><b style="height:91%"></b></i><i><b style="height:84%"></b></i><i><b style="height:84%"></b></i><i><b style="height:37%"></b></i><i><b style="height:57%"></b></i><i><b style="height:66%"></b></i><i><b style="height:68%"></b></i><i><b style="height:59%"></b></i><i><b style="height:43%"></b></i><i><b style="height:56%"></b></i><i><b style="height:35%"></b></i><i><b style="height:12%"></b></i><i><b style="height:72%"></b></i><i><b style="height:70%"></b></i><i><b style="height:50%"></b></i><i><b style="height:55%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:59%"></b></i><i><b style="height:57%"></b></i><i><b style="height:60%"></b></i><i><b style="height:54%"></b></i><i><b style="height:39%"></b></i><i><b style="height:60%"></b></i><i><b style="height:28%"></b></i><i class="q"><b></b></i><i><b style="height:55%"></b></i><i><b style="height:78%"></b></i><i><b style="height:49%"></b></i><i><b style="height:68%"></b></i><i><b style="height:68%"></b></i><i><b style="height:52%"></b></i><i><b style="height:59%"></b></i><i><b style="height:35%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:30%"></b></i><i><b style="height:78%"></b></i><i><b style="height:67%"></b></i><i class="q"><b></b></i><i><b style="height:35%"></b></i><i><b style="height:80%"></b></i><i><b style="height:55%"></b></i><i><b style="height:71%"></b></i><i><b style="height:62%"></b></i><i><b style="height:26%"></b></i><i><b style="height:77%"></b></i><i><b style="height:58%"></b></i><i><b style="height:44%"></b></i><i><b style="height:36%"></b></i><i><b style="height:38%"></b></i><i><b style="height:39%"></b></i><i class="q"><b></b></i><i><b style="height:18%"></b></i><i><b style="height:52%"></b></i><i><b style="height:69%"></b></i><i><b style="height:73%"></b></i><i><b style="height:77%"></b></i><i><b style="height:97%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i><b style="height:63%"></b></i><i><b style="height:56%"></b></i><i><b style="height:71%"></b></i><i><b style="height:66%"></b></i><i><b style="height:46%"></b></i><i><b style="height:43%"></b></i><i><b style="height:23%"></b></i><i><b style="height:36%"></b></i><i><b style="height:68%"></b></i><i><b style="height:66%"></b></i><i><b style="height:43%"></b></i><i><b style="height:46%"></b></i><i><b style="height:11%"></b></i><i><b style="height:28%"></b></i><i><b style="height:35%"></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i><i class="q"><b></b></i></div>
+<div class="seg" role="group" aria-label="Compare the take"><button aria-pressed="true" type="button" data-do="showRaw">Raw take</button><button aria-pressed="false" type="button" data-do="showCut">After Cutoro</button></div></div></div></section>
 
-      <div class="hero-stage" aria-hidden="true">
-        <div class="phone" data-drift="-0.08">
-          <div class="screen">
-            <div class="screen-bar">
-              <span class="ico">‹</span>
-              <span class="title">PREVIEW</span>
-              <span class="ico" style="background:var(--red);color:var(--cream)">↑</span>
-            </div>
-            <div class="video">
-              <span class="print-tag red tilt-l">After</span>
-              <div class="caption">NO MORE <mark>DEAD AIR</mark></div>
-            </div>
-            <div class="card teal-shadow wave mini-wave">
-              <i style="--h:50%"></i><i style="--h:94%"></i><i style="--h:37%"></i><i style="--h:78%"></i><i style="--h:63%"></i><i style="--h:65%"></i><i style="--h:94%"></i><i style="--h:41%"></i><i style="--h:85%"></i><i style="--h:35%"></i><i style="--h:94%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:79%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:33%"></i><i style="--h:84%"></i><i style="--h:46%"></i><i style="--h:81%"></i><i style="--h:83%"></i><i style="--h:62%"></i><i style="--h:77%"></i>
-            </div>
-            <div class="lengths"><span>LENGTH <s>0:48</s></span><b>0:31</b></div>
-          </div>
-        </div>
-        <img class="snip-hero" src="assets/snip.svg" alt="" data-reveal="hop">
-      </div>
-    </div>
-  </section>
+<section class="sec wrap still" id="features"><div class="pair">
+<div class="card tile" data-m="0"><h3 class="h3">Read it without looking like you’re reading.</h3><p class="lead">Paste a script, or scan one with your camera. The teleprompter scrolls while you film, and your subtitles match it word for word.</p>
+<p class="script"><span><b>Three</b> <b>things</b> <b>I</b> <b>wish</b> <b>I</b> <b>knew</b> </span><span class="on"><b>before</b> <b>I</b> <b>started</b> <b>posting.</b> </span><span><b>Number</b> <b>one:</b> <b>nobody</b> <b>is</b> </span><span><b>waiting</b> <b>for</b> <b>it</b> <b>to</b> <b>be</b> <b>perfect.</b> </span></p></div>
+<div class="card tile sub" data-m="1"><img src="assets/img/cut-2.jpg" alt="A finished video with the subtitle: And my main goal"><div class="cp"><h3 class="h3">Subtitles, already on.</h3><p class="lead">Timed to every cut. Tap any line to fix a word.</p></div></div></div></section>
 
-  <div class="ticker" aria-hidden="true" style="margin-top:56px">
-    <div class="ticker-track">
-      <span>Cut the silence</span><span>Auto subtitles</span><span>Copy any edit</span><span>Post to TikTok, Reels &amp; Shorts</span><span>Snip does the boring part</span>
-      <span>Cut the silence</span><span>Auto subtitles</span><span>Copy any edit</span><span>Post to TikTok, Reels &amp; Shorts</span><span>Snip does the boring part</span>
-    </div>
-  </div>
+<section class="night-trk still"><div class="night"><div class="wrap top"><h2 class="h2">Every cut is still yours to change.</h2><p class="lead">Most videos go straight to export. When one needs a closer look, open the timeline to split, trim, reorder or add a clip.</p></div>
+<div class="tl" aria-hidden="true"><div class="row r1" style="margin-left:-1112px"><span>And then you can</span><span>It’ll do everything for you.</span><span>this is the founder</span><span>and dev of Cutoro.</span><span class="on">And my main goal</span><span>to lower the floor</span><span>for people that want</span><span>to create content.</span><span>and make editing and</span><span>with video a lot</span><span>easier for people.</span></div>
+<div class="row r2" style="margin-left:-1352px"><span style="width:280px;background-image:url(assets/img/strip.jpg);background-position:-384px 0"></span><span style="width:240px;background-image:url(assets/img/strip.jpg);background-position:-480px 0"></span><span style="width:210px;background-image:url(assets/img/strip.jpg);background-position:0px 0"></span><span style="width:320px;background-image:url(assets/img/strip.jpg);background-position:-96px 0"></span><span style="width:176px;background-image:url(assets/img/strip.jpg);background-position:-192px 0"></span><span class="on" style="width:384px;background-image:url(assets/img/strip.jpg);background-position:-288px 0"></span><span style="width:250px;background-image:url(assets/img/strip.jpg);background-position:-384px 0"></span><span style="width:300px;background-image:url(assets/img/strip.jpg);background-position:-480px 0"></span><span style="width:420px;background-image:url(assets/img/strip.jpg);background-position:0px 0"></span><span style="width:300px;background-image:url(assets/img/strip.jpg);background-position:-96px 0"></span></div>
+<div class="row r3" style="margin-left:-1352px"><span><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:27%"></i><i style="height:39%"></i><i style="height:48%"></i><i style="height:54%"></i><i style="height:39%"></i><i style="height:46%"></i><i style="height:41%"></i><i style="height:48%"></i><i style="height:11%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:31%"></i><i style="height:39%"></i><i style="height:26%"></i><i style="height:51%"></i><i style="height:64%"></i><i style="height:59%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:40%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:41%"></i><i style="height:30%"></i><i style="height:39%"></i><i style="height:25%"></i><i style="height:8%"></i><i style="height:50%"></i><i style="height:49%"></i><i style="height:35%"></i><i style="height:39%"></i><i style="height:41%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:27%"></i><i style="height:42%"></i><i style="height:20%"></i><i style="height:39%"></i><i style="height:55%"></i><i style="height:34%"></i><i style="height:48%"></i><i style="height:48%"></i><i style="height:36%"></i><i style="height:41%"></i><i style="height:25%"></i><i style="height:21%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:25%"></i><i style="height:56%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:18%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:31%"></i><i style="height:25%"></i><i style="height:27%"></i><i style="height:27%"></i><i style="height:13%"></i><i style="height:36%"></i><i style="height:48%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:68%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:50%"></i><i style="height:46%"></i><i style="height:32%"></i><i style="height:30%"></i><i style="height:16%"></i><i style="height:25%"></i><i style="height:48%"></i><i style="height:46%"></i><i style="height:30%"></i><i style="height:32%"></i><i style="height:8%"></i><i style="height:20%"></i><i style="height:25%"></i></span></div><div class="head"></div></div></div></section>
 
-  <!-- How it works -->
-  <section class="block container" id="how" aria-labelledby="how-title">
-    <div class="block-head">
-      <div>
-        <span class="eyebrow">How it works</span>
-        <h2 class="section-title" id="how-title">Same take. <em>No dead air.</em></h2>
-        <p class="section-lead">Cutoro listens for the pauses between what you say and takes them out, so every second of your video is you talking.</p>
-      </div>
-    </div>
+<section class="sec wrap"><div class="pair flip">
+<div class="card tile" data-m="0"><h3 class="h3">Found a format that works? Keep it.</h3><p class="lead">Save an edit as a template, or copy the cuts of a video you love, then drop in new clips.</p>
+<div class="slots"><div><p>Three quick tips<span>0:30</span></p><div><i style="flex-grow:3">3</i><i style="flex-grow:8">8</i><i style="flex-grow:8">8</i><i style="flex-grow:8">8</i><i style="flex-grow:3">3</i></div></div><div><p>Before and after<span>0:12</span></p><div><i style="flex-grow:5">5</i><i style="flex-grow:7">7</i></div></div><div><p>Day in my life<span>0:45</span></p><div><i style="flex-grow:3">3</i><i style="flex-grow:6">6</i><i style="flex-grow:5">5</i><i style="flex-grow:8">8</i><i style="flex-grow:4">4</i><i style="flex-grow:7">7</i><i style="flex-grow:6">6</i><i style="flex-grow:6">6</i></div></div></div></div>
+<div class="card tile" data-m="1"><h3 class="h3">Post again tomorrow.</h3><p class="lead">Cutoro counts the days you post in a row, and can remind you before you lose them.</p>
+<div class="streak"><strong>12</strong><div class="week" aria-hidden="true"><span class=""><i style="height:50%"></i>M</span><span class=""><i style="height:70%"></i>T</span><span class="g"><i style="height:38%"></i>W</span><span class=""><i style="height:80%"></i>T</span><span class=""><i style="height:59%"></i>F</span><span class=""><i style="height:45%"></i>S</span><span class="t"><i style="height:64%"></i>S</span></div></div></div></div></section>
 
-    <div class="card demo">
-      <div class="demo-top">
-        <div class="seg" role="group" aria-label="Show the waveform">
-          <button type="button" aria-pressed="true" data-view="before">Raw take</button>
-          <button type="button" aria-pressed="false" data-view="after">After Cutoro</button>
-        </div>
-        <span class="demo-len" aria-live="polite">Length <b id="demo-len">0:48</b></span>
-      </div>
-      <div class="wave big-wave" id="big-wave" role="img" aria-label="A waveform of a talking video. The quiet gaps between sentences are marked to be cut.">
-        <i style="--h:50%"></i><i style="--h:94%"></i><i style="--h:37%"></i><i style="--h:78%"></i><i style="--h:63%"></i><i style="--h:65%"></i><i style="--h:94%"></i><i style="--h:41%"></i><i style="--h:85%"></i><span class="gap"><i style="--h:9%"></i><i style="--h:9%"></i><i style="--h:6%"></i><i style="--h:7%"></i></span><i style="--h:35%"></i><i style="--h:94%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:79%"></i><i style="--h:78%"></i><i style="--h:70%"></i><span class="gap"><i style="--h:10%"></i><i style="--h:10%"></i><i style="--h:9%"></i><i style="--h:6%"></i><i style="--h:7%"></i></span><i style="--h:33%"></i><i style="--h:84%"></i><i style="--h:46%"></i><i style="--h:81%"></i><i style="--h:83%"></i><i style="--h:62%"></i><i style="--h:77%"></i><i style="--h:39%"></i><i style="--h:94%"></i><i style="--h:44%"></i><i style="--h:76%"></i><span class="gap"><i style="--h:10%"></i><i style="--h:11%"></i><i style="--h:6%"></i><i style="--h:10%"></i></span><i style="--h:33%"></i><i style="--h:94%"></i><i style="--h:38%"></i><i style="--h:90%"></i><i style="--h:75%"></i><i style="--h:76%"></i><span class="gap"><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:7%"></i><i style="--h:12%"></i></span><i style="--h:41%"></i><i style="--h:86%"></i><i style="--h:58%"></i><i style="--h:86%"></i><i style="--h:66%"></i><i style="--h:64%"></i><i style="--h:89%"></i><i style="--h:48%"></i>
-      </div>
-    </div>
+<section class="sec wrap more"><h2 class="h2" data-m="0">Less to do by hand.</h2><ul>
+<li data-m="0"><b>Keep only the last take</b><span>Say a line three times. The first two are cut for you.</span></li>
+<li data-m="1"><b>Several videos at once</b><span>Pick a batch of clips and each one becomes its own edit.</span></li>
+<li data-m="2"><b>Images and video on top</b><span>Cover a cut or show what you’re talking about.</span></li>
+<li data-m="3"><b>Nothing to upload</b><span>Your videos stay on your iPhone. We never see your footage.</span></li></ul></section>
 
-    <div class="steps">
-      <article class="card step">
-        <span class="n">1</span>
-        <h3>Drop in a clip</h3>
-        <p>Film right in the app or pick a take from your Photos.</p>
-      </article>
-      <article class="card step">
-        <span class="n">2</span>
-        <h3>Snip cuts it</h3>
-        <p>Pauses come out at the pace you like, with smooth sound across every cut.</p>
-      </article>
-      <article class="card step">
-        <span class="n">3</span>
-        <h3>Post it</h3>
-        <p>Subtitles are already on. Send it straight to TikTok, Reels or Shorts.</p>
-      </article>
-    </div>
-  </section>
+<section class="sec wrap price" id="pricing"><h2 class="h2" style="margin-bottom:32px" data-m="0">One plan. Everything in it.</h2>
+<div class="seg" role="group" aria-label="Billing"><button aria-pressed="true" type="button" data-do="showYear">Yearly</button><button aria-pressed="false" type="button" data-do="showMonth">Monthly</button></div>
+<strong class="num"><sup>$</sup>31.67</strong><p class="per">a month</p><p class="bill">$379.99 billed once a year</p>
+<div data-m="0"><ul class="ticks"><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path pathLength="1" d="M4 10.500l4 4L16 6"/></svg>Unlimited cuts and exports</li><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path pathLength="1" d="M4 10.500l4 4L16 6"/></svg>Subtitles you can edit</li><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path pathLength="1" d="M4 10.500l4 4L16 6"/></svg>Copy the edit of any video</li><li><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2.4"><path pathLength="1" d="M4 10.500l4 4L16 6"/></svg>Post to TikTok, Reels and Shorts</li></ul></div><div class="cta" style="margin:44px 0 20px;width:100%"><a class="btn ink" id="get-pro" href="account.html">Get Cutoro Pro</a></div>
+<p class="fine">Subscribe here, then sign in to the app with the same Apple or Google account. Payments are handled by Stripe.</p></section>
 
-  <!-- Features -->
-  <section class="block container" id="features" aria-labelledby="features-title">
-    <div class="block-head">
-      <div>
-        <span class="eyebrow">What's inside</span>
-        <h2 class="section-title" id="features-title">Built for people <em>who talk</em> to camera.</h2>
-      </div>
-    </div>
-    <div class="features">
-      <article class="card feature">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>
-        </span>
-        <div>
-          <h3>Auto cuts</h3>
-          <p>Pauses and dead air come out on their own, at the pace you like, with smooth audio across every cut.</p>
-        </div>
-      </article>
-      <article class="card feature teal">
-        <span class="print-tag mustard">Editable</span>
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6.5 14.5h4M13 14.5h4.5M6.5 11h7"/></svg>
-        </span>
-        <div>
-          <h3>Subtitles</h3>
-          <p>Accurate captions written for you, timed to every cut, and easy to fix by hand.</p>
-        </div>
-      </article>
-      <article class="card feature">
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
-        </span>
-        <div>
-          <h3>Templates</h3>
-          <p>Build a format once, or copy the edit of a video you love, and reuse it every time.</p>
-        </div>
-      </article>
-      <article class="card feature">
-        <span class="print-tag red">Keep the streak</span>
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2B1D14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.8.3 1.6 1.1 2.6 2.3 2.8C11 8.5 11.2 5.5 12 3Z"/></svg>
-        </span>
-        <div>
-          <h3>Post daily</h3>
-          <p>Send straight to TikTok, Reels and Shorts, and keep your posting streak alive with Snip.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Pro -->
-  <section class="block container" id="pro" aria-labelledby="pro-title">
-    <div class="pro">
-      <div class="pro-poster halftone" aria-hidden="true">
-        <span class="print-tag">Admit one · All access</span>
-        <p class="display"><span class="c">Cutoro</span><span class="r">Pro</span></p>
-        <img class="snip-pro" src="assets/snip.svg" alt="" data-drift="-0.1">
-      </div>
-      <div>
-        <span class="eyebrow">Pricing</span>
-        <h2 class="section-title" id="pro-title">Go <em>Pro.</em></h2>
-        <ul class="checks">
-          <li>Unlimited auto cuts and exports</li>
-          <li>Accurate subtitles you can edit</li>
-          <li>Copy the edit of any video</li>
-          <li>Post straight to TikTok, Reels and Shorts</li>
-        </ul>
-        <div class="tickets">
-          <a class="ticket-row best" href="account.html">
-            <span class="print-tag red">Best value</span>
-            <span class="stub" aria-hidden="true">★</span>
-            <span class="what"><b>Yearly</b><small>$31.67 a month, billed yearly</small></span>
-            <span class="price"><b>$379.99</b><small>/ year</small></span>
-          </a>
-          <a class="ticket-row" href="account.html">
-            <span class="stub" aria-hidden="true">●</span>
-            <span class="what"><b>Monthly</b><small>Cancel any time</small></span>
-            <span class="price"><b>$49.99</b><small>/ month</small></span>
-          </a>
-        </div>
-        <a class="btn btn-primary btn-block" href="account.html">Get Cutoro Pro</a>
-        <p class="fine">Subscribe here, then sign in to the app with the same Apple or Google account. Payments are handled by Stripe.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="block container" aria-labelledby="cta-title">
-    <div class="cta rays mustard">
-      <h2 class="display" id="cta-title">Talk. <span>Snip cuts.</span> You post.</h2>
-      <p>Cutoro is out now on the App Store for iPhone. Questions? We'd love to hear from you.</p>
-      <div class="cta-actions">
-        <a class="btn btn-ink" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener">Download on the App Store</a>
-        <a class="btn btn-primary" href="account.html">Get Pro</a>
-        <a class="btn" href="mailto:matthewseto2004@gmail.com">Contact us</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div>
-      <span class="brand-word">CUTORO</span>
-      <p>Cuts the silence out of your talking videos, adds subtitles, and gets you posting faster.</p>
-    </div>
-    <div>
-      <h4>Product</h4>
-      <ul>
-        <li><a href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener">Download on the App Store</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="account.html">Cutoro Pro</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <ul>
-        <li><a href="https://discord.gg/zMnhFQFU6N" target="_blank" rel="noopener">Discord</a></li>
-        <li><a href="privacypolicy.html">Privacy policy</a></li>
-        <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></li>
-        <li><a href="mailto:matthewseto2004@gmail.com">Support &amp; contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-base">
-      <span>© 2026 Cutoro · Made by Jacob Seto</span>
-      <span>Cut the silence · Keep the energy</span>
-    </div>
-  </div>
-</footer>
-
+<section class="finale"><div class="pane"><svg viewBox="0 0 420 333" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g class="ml" fill="currentColor"><rect y="114" width="30" height="105" rx="15"/><rect x="49" y="70" width="30" height="193" rx="15"/><rect x="98" y="23" width="30" height="287" rx="15"/></g><g class="mr" fill="currentColor"><rect x="293" width="30" height="333" rx="15"/><rect x="341" y="56" width="30" height="221" rx="15"/><rect x="390" y="103" width="30" height="127" rx="15"/></g><g class="md" fill="#c83a2a"><circle cx="161" cy="166" r="15"/><circle cx="210" cy="166" r="15"/><circle cx="259" cy="166" r="15"/></g></svg><div><h2 class="h2" data-f>Your turn.</h2><p class="lead" data-f>Pick a clip of you talking. Cutoro does the rest.</p><div class="cta" data-f><a class="btn ink" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener"><svg width="19" height="22" viewBox="3 1 18 22" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.900 4.900c.7-.9 1.2-2 1-3.2-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.200.1 2.300-.6 3.100-1.500Z"/></svg>Download on the App Store</a></div></div></div></section><section class="end wrap still"><svg class="big" viewBox="0 0 420 333" aria-hidden="true"><g class="ml" fill="currentColor"><rect y="114" width="30" height="105" rx="15"/><rect x="49" y="70" width="30" height="193" rx="15"/><rect x="98" y="23" width="30" height="287" rx="15"/></g><g class="mr" fill="currentColor"><rect x="293" width="30" height="333" rx="15"/><rect x="341" y="56" width="30" height="221" rx="15"/><rect x="390" y="103" width="30" height="127" rx="15"/></g><g class="md" fill="#c83a2a"><circle cx="161" cy="166" r="15"/><circle cx="210" cy="166" r="15"/><circle cx="259" cy="166" r="15"/></g></svg><h2 class="h2" data-m="1">Your turn.</h2><p class="lead" style="margin:20px 0 32px">Pick a clip of you talking. Cutoro does the rest.</p><div class="cta"><a class="btn ink" href="https://apps.apple.com/ca/app/cutoro-teleprompter-editor/id6823836109" target="_blank" rel="noopener"><svg width="19" height="22" viewBox="3 1 18 22" aria-hidden="true" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.900 4.900c.7-.9 1.2-2 1-3.2-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.200.1 2.300-.6 3.100-1.500Z"/></svg>Download on the App Store</a></div></section></main><footer class="wrap"><div class="foot"><a class="logo" href="./"><svg class="" viewBox="0 0 420 333" aria-hidden="true"><g class="ml" fill="currentColor"><rect y="114" width="30" height="105" rx="15"/><rect x="49" y="70" width="30" height="193" rx="15"/><rect x="98" y="23" width="30" height="287" rx="15"/></g><g class="mr" fill="currentColor"><rect x="293" width="30" height="333" rx="15"/><rect x="341" y="56" width="30" height="221" rx="15"/><rect x="390" y="103" width="30" height="127" rx="15"/></g><g class="md" fill="#c83a2a"><circle cx="161" cy="166" r="15"/><circle cx="210" cy="166" r="15"/><circle cx="259" cy="166" r="15"/></g></svg>Cutoro</a><ul><li><a href="account.html">Cutoro Pro</a></li><li><a href="https://discord.gg/zMnhFQFU6N" target="_blank" rel="noopener">Discord</a></li><li><a href="privacypolicy.html">Privacy</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></li><li><a href="privacypolicy.html#contact">Support</a></li></ul><p>© 2026 Cutoro. Made by Jacob Seto.</p></div></footer>
+</div>
 <script src="assets/motion.js"></script>
-<script>
-  // The before/after toggle collapses the marked silences, like the app's onboarding demo.
-  (() => {
-    const wave = document.getElementById("big-wave");
-    const len = document.getElementById("demo-len");
-    const buttons = document.querySelectorAll(".seg button");
-    const show = (view) => {
-      const after = view === "after";
-      wave.classList.toggle("after", after);
-      len.textContent = after ? "0:31" : "0:48";
-      wave.setAttribute("aria-label", after
-        ? "The same waveform with the quiet gaps removed, so the speech runs back to back."
-        : "A waveform of a talking video. The quiet gaps between sentences are marked to be cut.");
-      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
-    };
-    let touched = false;
-    buttons.forEach((b) => b.addEventListener("click", () => { touched = true; show(b.dataset.view); }));
-    // The first time the demo scrolls into view, play the cut once on its own.
-    window.cutoroOnView?.(wave, () => setTimeout(() => { if (!touched) show("after"); }, 900), 0.7);
-  })();
-</script>
 </body>
 </html>
